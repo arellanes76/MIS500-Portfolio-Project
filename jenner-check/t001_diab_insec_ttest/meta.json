@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_diab_insec_ttest",
+  "source_file": "Portfolio Project MIS500.sas",
+  "source_blob_sha": "f51224f254a6ab1b31f88fb30237dd701c9bb0f7",
+  "source_commit": "e96b8f930d245961e04434426c6c16ca6544ee7b",
+  "notes": "Lines 4707-4724 (DIAB_INSEC subset, PROC MEANS, PROC TTEST on POVLEV17 by DIABDX) byte-identical; autoexec supplies a 60-row stand-in for puflib.h201 with the four columns read."
+}

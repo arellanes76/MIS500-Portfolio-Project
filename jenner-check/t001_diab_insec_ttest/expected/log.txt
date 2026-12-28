@@ -1,0 +1,58 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname puflib ".";
+NOTE: Libref PUFLIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c6f196a11b604a4ab58eb3eb75987e30
+5          /* small stand-in for the MEPS H201 columns the analysis reads */
+6          data puflib.h201;
+7            input DUPERSID $ DOBYY DIABDX POVLEV17;
+8            datalines;
+69         run;
+
+NOTE: The data set PUFLIB.H201 has 60 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         *Create subset of data called DIAB_INSEC from PUBLIB.H201 dataset;
+72         DATA DIAB_INSEC;
+73         	SET puflib.h201;
+74         *Subset of data includes adults 18 and older who have a diabetes diagnosis
+75         of Yes or No;
+76         	IF DOBYY LE 1999 AND (DIABDX EQ 1 OR DIABDX EQ 2);
+77         *Runs code;
+78         RUN;
+
+NOTE: There were 60 observations read from the data set PUFLIB.H201.
+NOTE: The data set WORK.DIAB_INSEC has 45 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         *Creats MEANS summary statistics;
+81         PROC MEANS DATA=DIAB_INSEC;
+82         RUN;
+NOTE: There were 45 observations read from the data set WORK.DIAB_INSEC.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83
+84         PROC TTEST DATA=diab_insec SIDES=2 ALPHA=0.05 H0=0;
+85         	TITLE "Two Sample T-Test";
+86         	CLASS DIABDX;
+87         	VAR POVLEV17;
+88         RUN;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
